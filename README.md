@@ -100,3 +100,24 @@ The renderer was executed successfully on Windows using FFmpeg 9.1 and FFprobe.
 **Output:** `test-render.mp4`
 
 This was a successful synthetic-media integration test. It does not represent a full documentary production test.
+## Automated smoke test
+
+The repository's PowerShell smoke-test script was downloaded and executed successfully on Windows.
+
+**Test script:** `tests/run-renderer-smoke-test.ps1`
+
+**Test procedure:**
+- Generated two synthetic video clips automatically.
+- Generated a 10-second AAC narration track.
+- Executed `scripts/render_documentary.ps1`.
+- Checked the output duration, video resolution and audio stream.
+- Removed temporary test files after execution.
+
+**Verified results:**
+- Renderer validation: passed.
+- Output duration: 10 seconds.
+- Video resolution: 1920×1080.
+- Audio stream: detected.
+- Final status: `SMOKE TEST PASSED`.
+
+The automated smoke test completed successfully using FFmpeg 9.1 on Windows.
