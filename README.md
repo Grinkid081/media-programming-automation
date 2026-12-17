@@ -63,7 +63,8 @@ Requirements:
 Example:
 
 ```powershell
-.\scriptsender_documentary.ps1 `
+.\scripts
+ender_documentary.ps1 `
   -ClipManifest .\clips.txt `
   -AudioPath .
 arration.m4a `
@@ -77,3 +78,25 @@ The renderer uses the narration duration to allocate a uniform target duration t
 This repository is a public-facing portfolio sample based on prior project materials. It contains a reusable renderer and written technical case studies. It does **not** include the full Northwider application source, private API credentials, customer data, generated media assets, or private production files.
 
 Before describing any project as deployed, publicly available, or independently tested, attach the corresponding live repository, demo, deployment record, or test output.
+## Windows render test
+
+The renderer was executed successfully on Windows using FFmpeg 9.1 and FFprobe.
+
+**Test setup:**
+- Two synthetic 1280×720 source clips.
+- One 10-second AAC narration file.
+- One 2-second source clip and one 8-second source clip.
+- A target allocation of 5 seconds per clip.
+
+**Results:**
+- Short-clip extension and long-clip trimming completed.
+- Final video rendered at 1920×1080.
+- One video stream and one audio stream detected.
+- Narration duration: 10 seconds.
+- Output duration: 10 seconds.
+- Automated render validation passed.
+- Full-file FFmpeg decode check completed without reported errors.
+
+**Output:** `test-render.mp4`
+
+This was a successful synthetic-media integration test. It does not represent a full documentary production test.
