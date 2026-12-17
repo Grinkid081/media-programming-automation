@@ -119,5 +119,6 @@ The repository's PowerShell smoke-test script was downloaded and executed succes
 - Video resolution: 1920×1080.
 - Audio stream: detected.
 - Final status: `SMOKE TEST PASSED`.
+- - Full-file video and audio decode check: passed without reported errors.
 
 The automated smoke test completed successfully using FFmpeg 9.1 on Windows.
