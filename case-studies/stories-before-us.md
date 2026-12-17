@@ -38,7 +38,8 @@ scene-003.mp4
 Run:
 
 ```powershell
-.\scriptsender_documentary.ps1 `
+.\scripts
+ender_documentary.ps1 `
   -ClipManifest .\clips.txt `
   -AudioPath .
 arration.m4a `
@@ -46,5 +47,8 @@ arration.m4a `
 ```
 
 ## Evidence boundary
+The portfolio script is a generalized, cleaned-up version of a prior production renderer. The source project record documents a 65-clip render, FFprobe duration calculation, 1080p/30 FPS normalization, concatenation, and narration muxing.
+
+The packaged renderer has since passed an automated Windows smoke test using FFmpeg 9.1. The test generated two synthetic clips of different durations, assembled them with a 10-second narration track, and verified the 1920×1080 output, audio stream, 10-second duration, and full-file decode. This test validates the synthetic-media workflow but does not constitute a full 65-clip documentary production test.
 
 The portfolio script is a generalized, cleaned-up version of a prior production renderer. The source project record documents a 65-clip render, FFprobe duration calculation, 1080p/30 FPS normalization, concatenation, and narration muxing. This packaged copy has not been independently executed in the portfolio environment.
