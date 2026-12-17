@@ -74,6 +74,11 @@ try {
     Write-Host "Checking audio stream..."
     & ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 $OutputPath | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Audio stream check failed." }
+    Write-Host "Checking full-file video and audio decode..."
+& ffmpeg -v error -i $OutputPath -f null -
+if ($LASTEXITCODE -ne 0) {
+    throw "Full-file FFmpeg decode check failed."
+}
 
     Write-Host ""
     Write-Host "SMOKE TEST PASSED"
